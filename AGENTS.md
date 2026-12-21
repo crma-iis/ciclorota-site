@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Project rules
+
+- Site copy is Brazilian Portuguese (pt-BR); keep `<html lang="pt-BR">`. Why: the audience is Brazilian.
+- Photos, map and logo are CDN asset pointers in `src/assets/*.asset.json`; never commit the binaries. Why: keeps the repo light.
