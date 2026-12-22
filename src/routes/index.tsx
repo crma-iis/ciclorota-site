@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Bike,
@@ -589,14 +589,19 @@ function Index() {
       <footer className="bg-forest text-forest-muted">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm">
           <p>CRMA · Ciclo Rota da Mata Atlântica</p>
-          <a
-            href="https://ciclorotadamataatlantica.tur.br/"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-signal"
-          >
-            ciclorotadamataatlantica.tur.br
-          </a>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link to="/politica-de-privacidade" className="hover:text-signal">
+              Política de Privacidade
+            </Link>
+            <a
+              href="https://ciclorotadamataatlantica.tur.br/"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-signal"
+            >
+              ciclorotadamataatlantica.tur.br
+            </a>
+          </div>
         </div>
       </footer>
     </div>
