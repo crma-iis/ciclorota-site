@@ -58,13 +58,12 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="absolute inset-x-0 top-0 z-20 border-b border-forest-foreground/10 bg-forest/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-          <a href="#topo" className="flex min-w-0 items-center gap-3">
-            <span className="shrink-0 rounded-sm bg-signal px-2 py-1.5">
-              <img src="/images/crma-seta.png" alt="" className="h-7 w-auto" />
-            </span>
-            <span className="truncate font-display text-xl font-bold uppercase tracking-wide text-forest-foreground">
-              CRMA
-            </span>
+          <a href="#topo" className="flex shrink-0 items-center">
+            <img
+              src="/images/logo-1.png"
+              alt="Ciclo Rota da Mata Atlântica"
+              className="h-11 w-auto"
+            />
           </a>
           <nav aria-label="Seções" className="hidden items-center gap-5 md:flex lg:gap-7">
             {NAV.map((item) =>

@@ -26,10 +26,11 @@ function PoliticaDePrivacidade() {
       <header className="border-b-4 border-signal bg-forest text-forest-foreground">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
           <Link to="/" className="flex items-center gap-3 hover:opacity-90">
-            <img src="/images/crma-seta.png" alt="Ciclo Rota da Mata Atlântica" className="h-7 w-auto" />
-            <span className="font-display text-lg font-bold uppercase tracking-wide">
-              Ciclo Rota <span className="text-signal">Mata Atlântica</span>
-            </span>
+            <img
+              src="/images/logo-1.png"
+              alt="Ciclo Rota da Mata Atlântica"
+              className="h-11 w-auto"
+            />
           </Link>
           <Link
             to="/"
