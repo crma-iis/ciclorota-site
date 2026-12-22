@@ -1,26 +1,20 @@
-# Ciclorotama
+# Ciclo Rota da Mata Atlântica (`ciclorota-site`)
 
-Crie uma landing page para o projeto Ciclo Rota da MataAtlântica. A descriçao está no pdf anexo.
+Landing page para o projeto **Ciclo Rota da Mata Atlântica** — uma ciclorrota de 550 km que liga a Estrada Caminhos do Mar a Bananal por caminhos históricos, parques e comunidades da Mata Atlântica paulista.
 
-This project was built with [Lovable](https://lovable.dev).
+## Desenvolvimento local
 
-**Live app**: https://ciclorotama.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/895aab9a-763a-493d-b3e9-702fbb57c200).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requisitos: Node.js e npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Scripts úteis
+
+- `npm run dev`: inicia o servidor de desenvolvimento Vite (porta `8080`).
+- `npm run build`: gera o build de produção (TanStack Start + Nitro).
+- `npm run preview`: pré-visualiza o build de produção localmente.
+- `npm run lint`: executa o Oxlint.
+- `npm run test`: executa os testes com Vitest.

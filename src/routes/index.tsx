@@ -12,14 +12,6 @@ import {
   Waypoints,
 } from "lucide-react";
 
-import heroPhoto from "@/assets/ciclistas-serra-do-mar.jpg.asset.json";
-import logoArrow from "@/assets/crma-seta.png.asset.json";
-import groupPhoto from "@/assets/grupo-ciclistas.png.asset.json";
-import routeMap from "@/assets/mapa-da-rota.png.asset.json";
-import stoneMarker from "@/assets/marco-pedra.png.asset.json";
-import paintingSign from "@/assets/pintura-sinalizacao.png.asset.json";
-import saltPathSign from "@/assets/placa-caminho-do-sal.png.asset.json";
-import treeSign from "@/assets/sinalizacao-arvore.png.asset.json";
 import { Button } from "@/components/ui/button";
 
 const TITLE = "Ciclo Rota da Mata Atlântica — 550 km de bicicleta ou a pé";
@@ -181,7 +173,7 @@ function Index() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <a href="#topo" className="flex min-w-0 items-center gap-3">
             <span className="shrink-0 rounded-sm bg-signal px-2 py-1.5">
-              <img src={logoArrow.url} alt="" className="h-7 w-auto" />
+              <img src="/images/crma-seta.png" alt="" className="h-7 w-auto" />
             </span>
             <span className="truncate font-display text-xl font-bold uppercase tracking-wide text-forest-foreground">
               CRMA
@@ -212,7 +204,7 @@ function Index() {
         {/* Abertura */}
         <section className="relative isolate flex min-h-[min(92vh,54rem)] items-end overflow-hidden bg-forest">
           <img
-            src={heroPhoto.url}
+            src="/images/ciclistas-serra-do-mar.jpg"
             alt="Ciclistas em estrada de terra entre a mata, com serras cobertas de neblina ao fundo"
             fetchPriority="high"
             className="absolute inset-0 -z-10 h-full w-full object-cover object-[78%_center]"
@@ -298,7 +290,7 @@ function Index() {
             </div>
             <figure className="relative">
               <img
-                src={groupPhoto.url}
+                src="/images/grupo-ciclistas.png"
                 alt="Grupo de ciclistas com suas bicicletas em estrada de terra na entrada de um parque"
                 loading="lazy"
                 className="aspect-[16/10] w-full rounded-md object-cover"
@@ -336,7 +328,7 @@ function Index() {
 
             <figure className="mt-10 overflow-hidden rounded-md border bg-card">
               <img
-                src={routeMap.url}
+                src="/images/mapa-da-rota.png"
                 alt="Mapa do traçado da Ciclo Rota da Mata Atlântica, de São Bernardo do Campo a Bananal"
                 loading="lazy"
                 className="w-full"
@@ -457,7 +449,7 @@ function Index() {
                 </p>
                 <div className="mt-8 inline-block rounded-md bg-signal p-6">
                   <img
-                    src={logoArrow.url}
+                    src="/images/crma-seta.png"
                     alt="Seta preta da Ciclo Rota da Mata Atlântica com pegadas e um tucano amarelos"
                     loading="lazy"
                     className="h-28 w-auto sm:h-36"
@@ -466,19 +458,19 @@ function Index() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <img
-                  src={paintingSign.url}
+                  src="/images/pintura-sinalizacao.png"
                   alt="Duas pessoas pintando uma pegada amarela em uma árvore com um molde"
                   loading="lazy"
                   className="col-span-2 aspect-[16/9] w-full rounded-md object-cover"
                 />
                 <img
-                  src={treeSign.url}
+                  src="/images/sinalizacao-arvore.png"
                   alt="Tronco de árvore com seta e pegadas pintadas em amarelo e preto"
                   loading="lazy"
                   className="aspect-square w-full rounded-md object-cover"
                 />
                 <img
-                  src={stoneMarker.url}
+                  src="/images/marco-pedra.png"
                   alt="Pedra no gramado com seta amarela pintada"
                   loading="lazy"
                   className="aspect-square w-full rounded-md object-cover"
@@ -514,7 +506,7 @@ function Index() {
                 A rota avança em parceria com o poder público, o trade turístico e quem pedala.
               </p>
               <img
-                src={saltPathSign.url}
+                src="/images/placa-caminho-do-sal.png"
                 alt="Placas informativas do Caminho do Sal fixadas em uma árvore"
                 loading="lazy"
                 className="mt-8 hidden aspect-[4/3] w-full rounded-md object-cover lg:block"
