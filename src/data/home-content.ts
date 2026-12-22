@@ -1,7 +1,11 @@
 import { ShieldCheck, Sprout, Waypoints } from "lucide-react";
 
+// TODO: atualizar caso o link final na Google Play Store seja diferente
+export const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=br.tur.ciclorotadamataatlantica.passaporte";
+
 export type NavItem =
-  | { label: string; to: "/googlemaps" }
+  | { label: string; to: "/googlemaps" | "/como-usar" }
   | { label: string; href: string; external?: boolean };
 
 export const NAV: NavItem[] = [
@@ -9,6 +13,7 @@ export const NAV: NavItem[] = [
   { href: "#mapa", label: "Mapa" },
   { href: "#sinalizacao", label: "Sinalização" },
   { href: "#acoes", label: "Ações" },
+  { to: "/como-usar", label: "Como usar" },
   { to: "/googlemaps", label: "Google Maps" },
   {
     href: "https://www.strava.com/athletes/ciclorotadamataatlantica",

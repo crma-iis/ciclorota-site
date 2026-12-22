@@ -16,6 +16,7 @@ import {
   NAV,
   PARKS,
   PILLARS,
+  PLAY_STORE_URL,
   SEGMENT_ONE,
   SIGNAGE,
   STATS,
@@ -122,11 +123,24 @@ function Index() {
               550 km de superação, conexão de paisagens e valorização da cultura de preservação e
               da economia local.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-lg transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+              >
+                <img
+                  src="/images/google-play-badge.png"
+                  alt="Disponível no Google Play — Passaporte Ciclorota"
+                  className="h-12 w-auto"
+                />
+              </a>
               <Button
                 asChild
                 size="lg"
-                className="bg-signal text-base font-semibold text-signal-foreground hover:bg-signal/90"
+                variant="outline"
+                className="border-forest-foreground/50 bg-forest/40 text-base font-semibold text-forest-foreground hover:bg-forest-foreground/15 hover:text-forest-foreground"
               >
                 <a href="#rota">
                   Conheça a rota <ArrowRight aria-hidden="true" />
@@ -136,11 +150,15 @@ function Index() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-forest-foreground/50 bg-transparent text-base font-semibold text-forest-foreground hover:bg-forest-foreground/10 hover:text-forest-foreground"
+                className="border-forest-foreground/50 bg-forest/40 text-base font-semibold text-forest-foreground hover:bg-forest-foreground/15 hover:text-forest-foreground"
               >
                 <a href="#contato">Seja parceiro</a>
               </Button>
             </div>
+            <p className="mt-3 text-sm text-forest-foreground/80">
+              Use o aplicativo oficial <strong className="text-signal">Passaporte Ciclorota</strong>{" "}
+              para marcar os trechos, fazer check-in nos checkpoints e emitir seu certificado.
+            </p>
 
             <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-forest-foreground/25 pt-6 lg:grid-cols-4">
               {STATS.map((stat) => (
@@ -434,6 +452,24 @@ function Index() {
               ))}
             </ol>
           </div>
+          <div className="mt-12 flex flex-col items-center gap-3 text-center">
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-lg transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+            >
+              <img
+                src="/images/google-play-badge.png"
+                alt="Disponível no Google Play — Passaporte Ciclorota"
+                className="h-14 w-auto"
+              />
+            </a>
+            <p className="text-sm text-muted-foreground">
+              Marque suas trilhas e faça check-in nos checkpoints com o{" "}
+              <strong className="text-foreground">Passaporte Ciclorota</strong>.
+            </p>
+          </div>
         </section>
 
         {/* Contato */}
@@ -485,6 +521,9 @@ function Index() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm">
           <p>CRMA · Ciclo Rota da Mata Atlântica</p>
           <div className="flex flex-wrap items-center gap-6">
+            <Link to="/como-usar" className="hover:text-signal">
+              Como usar
+            </Link>
             <Link to="/googlemaps" className="hover:text-signal">
               Google Maps
             </Link>
@@ -507,14 +546,6 @@ function Index() {
             <Link to="/politica-de-privacidade" className="hover:text-signal">
               Política de Privacidade
             </Link>
-            <a
-              href="https://ciclorotadamataatlantica.tur.br/"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-signal"
-            >
-              ciclorotadamataatlantica.tur.br
-            </a>
           </div>
         </div>
       </footer>

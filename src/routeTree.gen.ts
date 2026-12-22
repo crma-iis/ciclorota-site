@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComoUsarRouteImport } from './routes/como-usar'
 import { Route as GooglemapsRouteImport } from './routes/googlemaps'
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComoUsarRoute = ComoUsarRouteImport.update({
+  id: '/como-usar',
+  path: '/como-usar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GooglemapsRoute = GooglemapsRouteImport.update({
@@ -31,30 +37,35 @@ const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/como-usar': typeof ComoUsarRoute
   '/googlemaps': typeof GooglemapsRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/como-usar': typeof ComoUsarRoute
   '/googlemaps': typeof GooglemapsRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/como-usar': typeof ComoUsarRoute
   '/googlemaps': typeof GooglemapsRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/googlemaps' | '/politica-de-privacidade'
+  fullPaths: '/' | '/como-usar' | '/googlemaps' | '/politica-de-privacidade'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/googlemaps' | '/politica-de-privacidade'
-  id: '__root__' | '/' | '/googlemaps' | '/politica-de-privacidade'
+  to: '/' | '/como-usar' | '/googlemaps' | '/politica-de-privacidade'
+  id:
+    '__root__' | '/' | '/como-usar' | '/googlemaps' | '/politica-de-privacidade'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComoUsarRoute: typeof ComoUsarRoute
   GooglemapsRoute: typeof GooglemapsRoute
   PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
 }
@@ -66,6 +77,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/como-usar': {
+      id: '/como-usar'
+      path: '/como-usar'
+      fullPath: '/como-usar'
+      preLoaderRoute: typeof ComoUsarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/googlemaps': {
@@ -87,6 +105,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComoUsarRoute: ComoUsarRoute,
   GooglemapsRoute: GooglemapsRoute,
   PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
 }
