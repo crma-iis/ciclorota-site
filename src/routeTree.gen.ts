@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ComoUsarRouteImport } from './routes/como-usar'
+import { Route as ExclusaoDeContaRouteImport } from './routes/exclusao-de-conta'
 import { Route as GooglemapsRouteImport } from './routes/googlemaps'
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const ComoUsarRoute = ComoUsarRouteImport.update({
   id: '/como-usar',
   path: '/como-usar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExclusaoDeContaRoute = ExclusaoDeContaRouteImport.update({
+  id: '/exclusao-de-conta',
+  path: '/exclusao-de-conta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GooglemapsRoute = GooglemapsRouteImport.update({
@@ -38,12 +44,14 @@ const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/como-usar': typeof ComoUsarRoute
+  '/exclusao-de-conta': typeof ExclusaoDeContaRoute
   '/googlemaps': typeof GooglemapsRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/como-usar': typeof ComoUsarRoute
+  '/exclusao-de-conta': typeof ExclusaoDeContaRoute
   '/googlemaps': typeof GooglemapsRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
 }
@@ -51,21 +59,38 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/como-usar': typeof ComoUsarRoute
+  '/exclusao-de-conta': typeof ExclusaoDeContaRoute
   '/googlemaps': typeof GooglemapsRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/como-usar' | '/googlemaps' | '/politica-de-privacidade'
+  fullPaths:
+    | '/'
+    | '/como-usar'
+    | '/exclusao-de-conta'
+    | '/googlemaps'
+    | '/politica-de-privacidade'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/como-usar' | '/googlemaps' | '/politica-de-privacidade'
+  to:
+    | '/'
+    | '/como-usar'
+    | '/exclusao-de-conta'
+    | '/googlemaps'
+    | '/politica-de-privacidade'
   id:
-    '__root__' | '/' | '/como-usar' | '/googlemaps' | '/politica-de-privacidade'
+    | '__root__'
+    | '/'
+    | '/como-usar'
+    | '/exclusao-de-conta'
+    | '/googlemaps'
+    | '/politica-de-privacidade'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ComoUsarRoute: typeof ComoUsarRoute
+  ExclusaoDeContaRoute: typeof ExclusaoDeContaRoute
   GooglemapsRoute: typeof GooglemapsRoute
   PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
 }
@@ -84,6 +109,13 @@ declare module '@tanstack/react-router' {
       path: '/como-usar'
       fullPath: '/como-usar'
       preLoaderRoute: typeof ComoUsarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exclusao-de-conta': {
+      id: '/exclusao-de-conta'
+      path: '/exclusao-de-conta'
+      fullPath: '/exclusao-de-conta'
+      preLoaderRoute: typeof ExclusaoDeContaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/googlemaps': {
@@ -106,6 +138,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComoUsarRoute: ComoUsarRoute,
+  ExclusaoDeContaRoute: ExclusaoDeContaRoute,
   GooglemapsRoute: GooglemapsRoute,
   PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
 }
